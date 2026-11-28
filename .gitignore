@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Evitando que dados do conteiner e de IDE'S subam para o repositório
+.dbeaver/
+pgdata/
