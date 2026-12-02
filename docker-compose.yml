@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: admin_password
-      POSTGRES_DB: sistema_reservas
+      POSTGRES_DB: sisa
       TZ: America/Recife
     ports:
       - "5432:5432"
