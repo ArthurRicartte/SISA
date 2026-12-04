@@ -20,9 +20,11 @@ CREATE TABLE usuario (
 CREATE TABLE sala(
     id_sala UUID DEFAULT gen_random_uuid(),
     capacidade_dezena INTEGER NOT NULL,
+    cod_sala VARCHAR(30) NOT NULL,
 
     CONSTRAINT pk_sala PRIMARY KEY (id_sala),
-    CONSTRAINT check_capacidade CHECK (capacidade_dezena > 0)
+    CONSTRAINT check_capacidade CHECK (capacidade_dezena > 0),
+    CONSTRAINT uni_sala_codigo UNIQUE (cod_sala)
 );
 
 -- Ficha técnica de uma sala:
@@ -57,6 +59,8 @@ CREATE TABLE reserva(
         FOREIGN KEY (id_usuario)
         REFERENCES usuario (id_usuario)
         ON DELETE RESTRICT,
+    CONSTRAINT check_periodo_valido 
+    CHECK (upper(periodo) > lower(periodo)),
     CONSTRAINT sem_conflito
         EXCLUDE USING gist (
             id_sala WITH =,
