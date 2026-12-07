@@ -65,7 +65,7 @@ Sim, O esquema está na Terceira Forma Normal (3FN), pois está na 1FN e na 2FN 
 * **`SALAS (ID_SALA PK)`:** O atributo `capacidade` depende unicamente da chave primária `ID_SALA`.
 * **`RECURSO (ID_SALA PK/FK)`:** Em um relacionamento 1:1 com `SALAS`, todos os atributos de infraestrutura (`qtd_pc`, `Tem_projetor`, `Tem_arcondicionado` e `tem_quadro`) descrevem diretamente a sala identificada por `ID_SALA`, sem dependências transitivas entre os equipamentos.
 * **`Reserva (Cod_reserva PK)`:** Os atributos `data_reserva`, `horario_inicio`, `horario_fim`, bem como as chaves estrangeiras `ID_SALA` e `ID_USER`, dependem integralmente e exclusivamente do identificador único `Cod_reserva`.
-* **`log_reserva (Cod_log PK)`:** Atua como uma entidade de auditoria histórica (snapshot imutável). Os atributos registrados (`operação`, `data_hora_log`, `Cod_RESERVA`, `ID_SALA`, `ID_USER`, `data_reserva`, `horario_inicio` e `horario_fim`) dependem diretamente do evento específico identificado por `Cod_log`. Embora reproduzam o estado da reserva no instante da operação, essa estrutura preserva a integridade histórica caso a reserva original seja modificada ou removida posteriormente, não caracterizando anomalia de atualização.
+* **`log_reserva (Cod_log PK)`:** Atua como uma entidade de auditoria histórica (snapshot imutável). Os atributos registrados (`operação`, `data_hora_log`, `Cod_RESERVA`, `ID_SALA`, `ID_USER`, `data_reserva`, `horario_inicio` e `horario_fim`) dependem diretamente do evento específico identificado por `Cod_log`.
 
 ---
 
