@@ -2,7 +2,6 @@
 
 
 -- View 1: Listar a agenda do dia de uma sala:
--- 1. View: Agenda do dia (reservas ativas da data corrente)
 CREATE OR REPLACE VIEW v_agenda_dia AS
 SELECT
     r.cod_reserva,

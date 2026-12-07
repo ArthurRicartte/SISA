@@ -79,3 +79,34 @@ LEFT JOIN reserva r
 GROUP BY s.id_sala, s.cod_sala, s.capacidade_dezena
 --Ordena as posições do ranking de forma ascendente pq o primeiro lugar tem mais reservas
 ORDER BY posicao_ranking ASC, s.cod_sala ASC; 
+
+-- Consulta 6: Comparação EXPLAIN ANALYZE (antes × depois do índice)
+-- PASSO 1 — Capturar o estado "ANTES" (sem índice)
+
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT COUNT(*) FROM reserva
+WHERE id_usuario = (SELECT id_usuario FROM usuario LIMIT 1)
+  AND status = 'ATIVA'
+  AND upper(periodo) > now()
+  AND cod_reserva <> gen_random_uuid();
+
+-- PASSO 2 — Intervenção: criar os índices (fora de transação)
+
+CREATE INDEX IF NOT EXISTS idx_reserva_usuario_status_periodo
+    ON reserva (id_usuario, status)
+    INCLUDE (periodo);
+
+CREATE INDEX IF NOT EXISTS idx_reserva_ativas_futuras
+    ON reserva (id_usuario, upper(periodo))
+    WHERE status = 'ATIVA';
+
+ANALYZE reserva;
+
+-- Capturar o estado "DEPOIS" (com índice + estatísticas atualizadas)
+
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT COUNT(*) FROM reserva
+WHERE id_usuario = (SELECT id_usuario FROM usuario LIMIT 1)
+  AND status = 'ATIVA'
+  AND upper(periodo) > now()
+  AND cod_reserva <> gen_random_uuid();

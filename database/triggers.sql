@@ -61,7 +61,6 @@ FOR EACH ROW
 EXECUTE FUNCTION validar_duracao_reserva();
 
 -- Gatilho 3: auditoria para log_reserva:
--- Gatilho 3: Auditoria automática de todas as operações na tabela reserva
 CREATE OR REPLACE FUNCTION auditar_reserva()
 RETURNS TRIGGER
 LANGUAGE plpgsql

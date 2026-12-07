@@ -1,0 +1,3 @@
+# Dependências que devem ser instaladas para rodar a interface:
+streamlit
+psycopg2-binary
